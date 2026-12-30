@@ -100,8 +100,7 @@ function isThemeId(value: string | undefined): value is ThemeId {
 
 export default function SelectThemeDrawer() {
   const [open, setOpen] = React.useState(false)
-  const [selectedTheme, setSelectedTheme] =
-    React.useState<ThemeId>('midnight')
+  const [selectedTheme, setSelectedTheme] = React.useState<ThemeId>('midnight')
 
   const { theme, setTheme } = useTheme()
 
@@ -113,7 +112,7 @@ export default function SelectThemeDrawer() {
     setOpen(nextOpen)
   }
 
-  const handleConfirm =                     () => {
+  const handleConfirm = () => {
     const selected = themes.find((item) => item.id === selectedTheme)
 
     if (!selected) return
@@ -155,7 +154,7 @@ export default function SelectThemeDrawer() {
         </motion.button>
       </DrawerTrigger>
 
-      <DrawerContent className="flex h-[90dvh] flex-col border-border bg-background text-foreground sm:h-full sm:max-w-md">
+      <DrawerContent className="flex flex-col border-border bg-background text-foreground h-full sm:max-w-md">
         <DrawerHeader className="shrink-0 px-5 pb-4 pt-6 text-start">
           <div className="mb-3 flex items-center gap-3">
             <div className="flex size-12 items-center justify-center rounded-2xl border border-border bg-card">
