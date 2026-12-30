@@ -1,7 +1,7 @@
 import { TXOCellValue, TPlayerSymbol } from '@/types/types'
 
 export class XOBoard {
-  private board: TXOCellValue[][]
+  protected board: TXOCellValue[][]
   currentPlayer: TPlayerSymbol | null
   Winner: TPlayerSymbol | null
 

@@ -1,4 +1,4 @@
-export type TGames = 'XO'
+export type TGames = 'XO Classic' | 'XO Ultimate'
 export type TOpponentType = 'computer' | 'friend'
 export type TDifficulty = 'easy' | 'medium' | 'hard'
 export type TPlayerSymbol = 'X' | 'O'
