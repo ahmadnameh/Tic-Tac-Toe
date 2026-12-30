@@ -6,6 +6,7 @@ import { FinishedGameAlert } from '../../Shared/GameSettings/FinishedGameAlert'
 import usePlay from '../Logic/Play Hook/usePlay'
 import useMediaQuery from '@/hooks/useMediaQuery'
 import { motion } from 'framer-motion'
+import { XOInfinite } from '../Logic/Class/XOInfiniteClass'
 
 export default function XOGameBoard() {
   const isMobile = useMediaQuery('(max-width: 1024px)')
@@ -39,6 +40,7 @@ export default function XOGameBoard() {
             gridState={boardState.getBoard()}
             handleCellClick={handlePlay}
             disabledCell={computerTurn}
+            cellToRemove={boardState instanceof XOInfinite ? boardState.getTheLastCell() : null}
           />
         </div>
         {!isMobile ? (

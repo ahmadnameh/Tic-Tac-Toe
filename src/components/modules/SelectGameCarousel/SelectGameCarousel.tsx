@@ -33,10 +33,16 @@ export default function SelectGameCarousel({
   const { gameState } = useGameSettingsContext()
 
   useEffect(() => {
-    if (!!gameState?.currentGame) {
-      autoplay.current.stop()
+    if (!api) return
+
+    const autoplayPlugin = api.plugins().autoplay
+
+    if (gameState?.currentGame) {
+      autoplayPlugin?.stop()
+    } else {
+      autoplayPlugin?.play()
     }
-  }, [gameState?.currentGame])
+  }, [api, gameState?.currentGame])
 
   useEffect(() => {
     if (!api) return

@@ -4,14 +4,20 @@ import useGameSettingsContext from '@/hooks/useGameSettingsContext'
 import { fireConfetti } from '@/lib/confetti'
 import { TPlayerSymbol } from '@/types/types'
 import { getComputerMove } from '../Algorithms'
+import { XOInfinite } from '../Class/XOInfiniteClass'
 
 export default function usePlay() {
-  const [boardState, setBoardState] = useState(() => {
-    const XOGame = new XOBoard()
-    return XOGame
-  })
-
   const { gameState, setPlayerScore, getComputerSymbol } = useGameSettingsContext()
+
+  const [boardState, setBoardState] = useState<XOBoard | XOInfinite>(() => {
+    if (gameState?.currentGame === 'XO Classic') {
+      const XOGame = new XOBoard()
+      return XOGame
+    } else {
+      const XOGame = new XOInfinite()
+      return XOGame
+    }
+  })
 
   const [computerTurn, setComputerTurn] = useState(false)
 
@@ -66,7 +72,7 @@ export default function usePlay() {
         clearTimeout(confettiTimer)
       }
     }
-  }, [boardState,gameState?.opponentType])
+  }, [boardState, gameState?.opponentType])
 
   function handleSetNewGame() {
     setBoardState((prev) => prev.newGame())

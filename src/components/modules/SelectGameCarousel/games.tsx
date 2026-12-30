@@ -12,7 +12,12 @@ type GameItem = {
 export const Games: GameItem[] = [
   {
     name: 'XO',
-    previewComponent: XOPreview,
-    overViewComponent: XOGameOverview,
+    previewComponent: () => <XOPreview type="classic" />,
+    overViewComponent: () => <XOGameOverview type="classic" />,
+  },
+  {
+    name: 'XO',
+    previewComponent: () => <XOPreview type="ultimate" />,
+    overViewComponent: () => <XOGameOverview type="ultimate" />,
   },
 ]
